@@ -417,7 +417,7 @@ function vProfile(){
 }
 function vWelcome(){
  if(wz.step===1)return `<div class="wel">${LOGO}<h1>Ena</h1><p class="tag">Learn Georgian, English and Spanish.</p><p class="tag ge sub2">ისწავლე ქართული, ინგლისური და ესპანური.</p><p class="tag sub2">Aprende georgiano, inglés y español.</p>
- <p class="q">I speak · <span class="ge">ვლაპარაკობ</span> · Hablo</p><div class="list">${LANGS.map(l=>`<button class="opt copt" data-a="nat" data-v="${l}"><span class="flag">${FLAG[l]}</span><b class="${l==='ka'?'ge':''}">${esc(LN[l][l].replace(/^./,c=>c.toUpperCase()))}</b></button>`).join('')}</div>
+ <p class="q">I speak · <span class="ge">ვლაპარაკობ</span> · Hablo</p><div class="list">${LANGS.map(l=>`<button class="opt copt" data-a="nat" data-v="${l}"><span class="flag">${FLAG[l]}</span><b class="${l==='ka'?'ge':''}">${esc({en:'English',ka:'ქართული',es:'Español'}[l])}</b></button>`).join('')}</div>
  <button class="btn ghost wide" data-a="have">I already have an account</button></div>`;
  const ui=wz.nat;const tt=k=>L[ui][k]??L.en[k];
  if(wz.step===2)return `<div class="wel"><button class="ib backb" data-a="wback" aria-label="${esc(tt('back'))}">${ico.back}</button><p class="q big ${ui==='ka'?'ge':''}">${esc(tt('iLearn'))}</p><div class="list">${LANGS.filter(l=>l!==ui).map(l=>`<button class="opt copt" data-a="tgt" data-v="${l}"><span class="flag">${FLAG[l]}</span><span><b class="${ui==='ka'?'ge':''}">${esc(LN[ui][l])}</b><span class="${ui==='ka'?'ge':''}">${esc(LFROM[ui][ui])}</span></span></button>`).join('')}</div></div>`;
