@@ -1,24 +1,2 @@
-// ─────────────────────────────────────────────────────────────
-//  Ena — account settings
-//
-//  Leave this as null and the app still works: progress is saved
-//  on the phone/computer you're using.
-//
-//  To turn on log in + cloud saving, paste your Firebase web
-//  config between the { } below (see README.md, step 2).
-// ─────────────────────────────────────────────────────────────
-
-window.ENA_FIREBASE = null;
-
-/*  It will look like this when filled in:
-
-window.ENA_FIREBASE = {
-  apiKey: "AIza....",
-  authDomain: "your-project.firebaseapp.com",
-  projectId: "your-project",
-  storageBucket: "your-project.appspot.com",
-  messagingSenderId: "1234567890",
-  appId: "1:1234567890:web:abcdef"
-};
-
-*/
+// Ena login settings (Firebase project Ena App). These values are meant to be public.
+window.ENA_FIREBASE = {apiKey: "AIzaSyBYZdzdm8rIolVbvOWo_FZwJBln4d3GbDE", authDomain: "ena-app-32927.firebaseapp.com", projectId: "ena-app-32927", storageBucket: "ena-app-32927.firebasestorage.app", messagingSenderId: "368308799095", appId: "1:368308799095:web:38bef05411639037946872"};
