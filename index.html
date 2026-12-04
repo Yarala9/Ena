@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Ena">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131f24" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<title>Ena · Learn languages</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Noto+Sans+Georgian:wght@500;700;800&display=swap">
+<style>
+/* VOICE: friendly, quick, encouraging — a game you open for five minutes
+   IDEA: a winding path of lesson stones, one Georgian word at a time
+   PICTURE: the lesson path itself; inside lessons, big words and chunky tiles
+   COLOUR and TYPE: white ground, Georgian-flag red + clear blue, green/red feedback; Nunito + Noto Sans Georgian
+   LAYOUT: one 600px column, sticky stats on top, tabs on the bottom, lessons fullscreen */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#131f24);--ink:light-dark(#3c3c3c,#eef4f8);--mute:light-dark(#8b8b8b,#8fa1ad);--line:light-dark(#e5e5e5,#37464f);--soft:light-dark(#f7f7f7,#1b2a31);--pri:#2b7de9;--prid:#1d5cb5;--prisoft:light-dark(#ddefff,#173550);--ok:#4fae2a;--okd:#3b8a1d;--okbg:light-dark(#d9f7c5,#1c3315);--oktx:light-dark(#3f8f1c,#86d65c);--bad:#e5484d;--badd:#b3343a;--badbg:light-dark(#ffe0e1,#3b1d20);--badtx:light-dark(#cf2c33,#ff8a8e);--gold:#ffb81f;--goldd:#d99600;--fire:#ff8a1f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:600 16px/1.5 Nunito,"Noto Sans Georgian",system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+.ge{font-family:"Noto Sans Georgian",Nunito,system-ui,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* shell */
+#app{max-width:600px;margin:0 auto}
+.hd{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px;padding:8px 12px;padding-top:max(8px,env(safe-area-inset-top));background:var(--bg);border-bottom:2px solid var(--line)}
+.chip{border:2px solid var(--line);border-radius:12px;padding:6px 10px;background:none;font-weight:900;font-size:14px;min-height:40px;white-space:nowrap}
+.stats{flex:1;display:flex;justify-content:center;gap:22px}
+.stat{display:flex;align-items:center;gap:5px;font-weight:900;font-size:17px}
+.stat svg{width:22px;height:22px}
+.fire{color:var(--fire)}.fire.off{color:var(--mute)}.gem{color:var(--pri)}
+.ib{width:44px;height:44px;border:0;background:none;border-radius:12px;display:grid;place-items:center;color:var(--mute);flex:none}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;justify-content:center;background:var(--bg);border-top:2px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.tabs button{flex:1;max-width:180px;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0 10px;font-weight:800;font-size:12px;color:var(--mute)}
+.tabs button.on{color:var(--pri)}
+main{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+
+/* buttons + options */
+.btn{border:0;border-radius:16px;padding:12px 22px;min-height:50px;background:var(--pri);color:#fff;font:900 16px Nunito,"Noto Sans Georgian",sans-serif;box-shadow:0 4px 0 var(--prid);transition:transform .06s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--prid)}
+.btn:disabled{background:var(--line);color:light-dark(#adadad,#617480);box-shadow:none;cursor:default;transform:none}
+.btn.g{background:var(--ok);box-shadow:0 4px 0 var(--okd)}.btn.r{background:var(--bad);box-shadow:0 4px 0 var(--badd)}
+.btn.ghost{background:var(--bg);color:var(--mute);border:2px solid var(--line);box-shadow:0 4px 0 var(--line)}
+.btn.wide{width:100%}
+.opt{border:2px solid var(--line);border-bottom-width:4px;background:var(--bg);border-radius:14px;padding:12px 14px;text-align:left;display:flex;align-items:center;gap:12px;font-weight:800;font-size:17px;min-height:56px;width:100%;position:relative;transition:transform .06s}
+.opt:active{transform:translateY(2px)}
+.opt.on{border-color:var(--pri);background:var(--prisoft);color:var(--pri)}
+kbd{margin-left:auto;font:800 12px Nunito,sans-serif;border:2px solid var(--line);border-radius:8px;padding:0 7px;color:var(--mute)}
+@media (hover:none){kbd{display:none}}
+.list{display:grid;gap:10px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+.card{flex-direction:column;justify-content:center;text-align:center;padding:16px 8px;min-height:150px;gap:2px}
+.card .emo{font-size:50px;line-height:1.15}
+.card b{font-size:19px}
+.card small,.big small,.sent small,.fbm small,.tip small,.wr small{display:block;color:var(--mute);font-weight:700;font-size:14px;font-family:Nunito,sans-serif}
+.card kbd{position:absolute;top:8px;left:8px;margin:0}
+
+/* learn path */
+.unit{margin:18px 14px 0}
+.uhead{background:var(--u);color:#fff;border-radius:18px;padding:14px 16px;display:flex;align-items:center;gap:12px;box-shadow:0 4px 0 color-mix(in srgb,var(--u) 70%,#000)}
+.uhead p{margin:0;font-weight:800;opacity:.85;font-size:14px}
+.uhead h2{margin:0;font:900 22px/1.2 Nunito,"Noto Sans Georgian",sans-serif}
+.uhead small{display:block;opacity:.85;font-weight:700;font-size:14px}
+.uhead button{margin-left:auto;flex:none;background:rgba(255,255,255,.16);border:2px solid rgba(255,255,255,.45);color:#fff;border-radius:14px;padding:8px 14px;font-weight:900;min-height:44px}
+.nodes{display:flex;flex-direction:column;align-items:center;gap:20px;padding:58px 0 22px}
+.nodew{position:relative}
+.nodew.c{margin-top:38px}
+.nodes>.nodew.c:first-child{margin-top:0}
+.node{width:74px;height:70px;border-radius:50%;border:0;background:var(--u);color:#fff;box-shadow:0 7px 0 color-mix(in srgb,var(--u) 68%,#000);display:grid;place-items:center;transition:transform .08s}
+.node:active{transform:translateY(5px);box-shadow:0 2px 0 color-mix(in srgb,var(--u) 68%,#000)}
+.node svg{width:34px;height:34px}
+.node.done{background:var(--gold);box-shadow:0 7px 0 var(--goldd)}
+.node.lock{background:var(--line);color:light-dark(#b2b2b2,#5d6e78);box-shadow:0 7px 0 light-dark(#cfcfcf,#26343b)}
+.node.cur{outline:7px solid color-mix(in srgb,var(--u) 22%,transparent);outline-offset:5px}
+.bub{position:absolute;bottom:calc(100% + 16px);left:50%;transform:translateX(-50%);background:var(--bg);color:var(--u);border:2px solid var(--line);border-radius:12px;padding:5px 12px;font-weight:900;white-space:nowrap;animation:bob 1.6s ease-in-out infinite;pointer-events:none}
+.bub::after{content:"";position:absolute;top:100%;left:50%;margin-left:-7px;border:7px solid transparent;border-top-color:var(--line)}
+@keyframes bob{50%{transform:translate(-50%,-5px)}}
+.nlabel{position:absolute;top:50%;transform:translateY(-50%);white-space:nowrap;font-weight:800;font-size:13px;color:var(--mute)}
+
+/* lesson */
+.les{position:fixed;inset:0;display:flex;flex-direction:column;background:var(--bg);z-index:10}
+.ltop{display:flex;align-items:center;gap:10px;padding:10px 14px;padding-top:max(10px,env(safe-area-inset-top));max-width:640px;width:100%;margin:0 auto}
+.bar{flex:1;height:16px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--ok);border-radius:99px;transition:width .4s;box-shadow:inset 0 4px 0 rgba(255,255,255,.28)}
+.lbody{flex:1;overflow-y:auto;padding:8px 18px 24px;max-width:640px;width:100%;margin:0 auto}
+.lbody.locked{pointer-events:none}
+.lbody h2{font:900 clamp(22px,5.6vw,28px)/1.2 Nunito,"Noto Sans Georgian",sans-serif;margin:6px 0 18px}
+.nw{margin:8px 0 0;color:#a560e8;font-weight:900;font-size:14px}
+.big{display:flex;align-items:center;gap:14px;margin:0 0 22px}
+.big b{font:800 32px/1.2 "Noto Sans Georgian",Nunito,sans-serif;display:block}
+.spk{width:50px;height:50px;border-radius:14px;border:0;background:var(--pri);color:#fff;display:grid;place-items:center;box-shadow:0 4px 0 var(--prid);flex:none}
+.spk:active{transform:translateY(3px);box-shadow:0 1px 0 var(--prid)}
+.sent{display:flex;gap:12px;align-items:flex-start;margin:0 0 20px;padding:14px;border:2px solid var(--line);border-radius:16px}
+.sent p{margin:0;font-size:21px;font-weight:800;line-height:1.55}
+.hw{border:0;background:none;padding:0;font:inherit;color:inherit;border-bottom:2px dashed var(--mute);line-height:1.3}
+.tip{position:fixed;z-index:30;background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:8px 12px;font-weight:800;box-shadow:0 8px 24px rgba(0,0,0,.14);max-width:260px;pointer-events:none}
+.tip[hidden]{display:none}
+.ans{min-height:116px;display:flex;flex-wrap:wrap;align-content:flex-start;gap:8px;padding:4px 0 10px;margin-bottom:24px;background:repeating-linear-gradient(to bottom,transparent 0 54px,var(--line) 54px 56px)}
+.bank{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.tile{border:2px solid var(--line);border-bottom-width:4px;border-radius:12px;background:var(--bg);padding:6px 13px;font-weight:800;font-size:18px;min-height:46px}
+.tile.used{background:var(--line);color:transparent;pointer-events:none}
+.mt{display:grid;grid-template-columns:1fr 1fr;gap:12px}.mt>div{display:grid;gap:10px;align-content:start}
+.mb{justify-content:center;text-align:center}
+.mb.good{border-color:var(--ok);background:var(--okbg);color:var(--oktx)}
+.mb.badf{border-color:var(--bad);background:var(--badbg);color:var(--badtx);animation:shake .3s}
+.mb.gone{opacity:.35;pointer-events:none;border-color:var(--line);background:var(--bg);color:var(--mute)}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+textarea,.in{width:100%;border:2px solid var(--line);border-radius:14px;background:var(--soft);color:var(--ink);font:700 18px Nunito,sans-serif;padding:14px;resize:none}
+.in{font-size:16px;padding:12px 14px;margin-bottom:10px}
+textarea:focus,.in:focus{outline:none;border-color:var(--pri)}
+.letter{font:700 110px/1.1 "Noto Sans Georgian",sans-serif;text-align:center;margin:0 0 14px}
+.letter.word{font-size:clamp(44px,13vw,64px)}
+.sub{color:var(--mute);margin:-6px 0 18px;font-weight:700;text-align:center}
+.bigl{font:700 46px/1.1 "Noto Sans Georgian",sans-serif}
+.foot{border-top:2px solid var(--line);padding:14px 18px;padding-bottom:max(14px,env(safe-area-inset-bottom))}
+.foot.ok{background:var(--okbg);border-color:transparent}.foot.bad{background:var(--badbg);border-color:transparent}
+.fin{max-width:640px;margin:0 auto;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.fin .btn{min-width:150px}
+.fbm{display:flex;gap:12px;align-items:flex-start;flex:1 1 260px}
+.fbm b{font:900 21px Nunito,"Noto Sans Georgian",sans-serif}
+.ok .fbm{color:var(--oktx)}.bad .fbm{color:var(--badtx)}
+.fbm p{margin:2px 0 0;font-weight:800;font-size:17px}
+.fbm .note{font-weight:700;font-size:15px;opacity:.9}
+.fic{width:42px;height:42px;border-radius:50%;background:var(--bg);display:grid;place-items:center;flex:none}
+@media (max-width:600px){.fin .btn{flex:1}}
+
+/* pages */
+.pg{padding:16px 16px 0}
+.pg h1{font:900 26px/1.2 Nunito,"Noto Sans Georgian",sans-serif;margin:6px 0 14px}
+.pg h3{font:900 18px/1.3 Nunito,"Noto Sans Georgian",sans-serif;margin:22px 0 6px}
+.box{border:2px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:14px}
+.box h3{margin-top:0}
+.sg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.sc{border:2px solid var(--line);border-radius:14px;padding:10px 12px;display:flex;gap:10px;align-items:center}
+.sc svg{width:26px;height:26px;flex:none}
+.sc b{font:900 20px/1.1 Nunito,sans-serif;display:block}.sc span{color:var(--mute);font-size:13px;font-weight:700}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-top:2px solid var(--line)}
+.row:first-of-type{border-top:0}
+.sw{width:52px;height:32px;border-radius:99px;border:0;background:var(--line);position:relative;flex:none}
+.sw::after{content:"";position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .15s}
+.sw[aria-checked=true]{background:var(--ok)}.sw[aria-checked=true]::after{transform:translateX(20px)}
+.muted{color:var(--mute);font-weight:700;font-size:15px;margin:4px 0 10px}
+.err{color:var(--badtx);font-weight:800;font-size:14px;margin:0 0 10px}
+.two{display:flex;gap:10px;flex-wrap:wrap}.two .btn{flex:1}
+.search{position:sticky;top:62px;z-index:3;background:var(--bg);padding:6px 0 8px}
+.wr{display:flex;align-items:center;gap:12px;padding:10px 4px;border:0;border-bottom:2px solid var(--line);width:100%;background:none;text-align:left}
+.wr .emo{font-size:26px;width:34px;text-align:center;flex:none}
+.wr b{font-size:19px;font-weight:800}
+.wr .en{margin-left:auto;text-align:right;font-weight:800;color:var(--mute);max-width:45%}
+.ag{display:grid;grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:8px}
+.ac{border:2px solid var(--line);border-radius:12px;padding:6px 4px;text-align:center;background:none}
+.ac b{font:700 30px/1.2 "Noto Sans Georgian",sans-serif;display:block}.ac span{font-weight:900;color:var(--pri)}
+details summary{cursor:pointer;font-weight:900;color:var(--pri);padding:8px 0;min-height:44px;display:flex;align-items:center}
+
+/* sheet, welcome, finish */
+.sheetwrap{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center}
+.sheetwrap[hidden]{display:none}
+.sh{background:var(--bg);width:100%;max-width:600px;max-height:88vh;overflow:auto;border-radius:22px 22px 0 0;padding:20px 18px;padding-bottom:max(20px,env(safe-area-inset-bottom));animation:up .2s}
+.sh h2{font:900 22px/1.25 Nunito,"Noto Sans Georgian",sans-serif;margin:0 0 10px}
+@media (min-width:700px){.sheetwrap{align-items:center}.sh{border-radius:22px}}
+@keyframes up{from{transform:translateY(30px);opacity:0}}
+.wel{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:28px 20px;padding-top:max(28px,env(safe-area-inset-top));max-width:520px;margin:0 auto}
+.wel .logo{width:104px;height:104px;margin:0 auto}
+.wel h1{font:900 46px/1 Nunito,sans-serif;margin:6px 0 0;color:var(--pri);text-align:center}
+.wel .tag{text-align:center;font-weight:800;font-size:18px;margin:0}
+.wel .tag.ge{color:var(--mute);font-size:16px;margin-bottom:8px}
+.fdone{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:14px;padding:28px 20px;text-align:center;max-width:520px;margin:0 auto}
+.fdone h1{font:900 34px/1.15 Nunito,"Noto Sans Georgian",sans-serif;color:var(--gold);margin:0}
+.fdone .trophy{width:120px;height:120px;color:var(--gold)}
+.ds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:100%;margin:10px 0 18px}
+.dc{border:2px solid var(--c);border-radius:16px;overflow:hidden}
+.dc p{margin:0;background:var(--c);color:#fff;font-weight:900;font-size:13px;padding:4px}
+.dc b{display:flex;align-items:center;justify-content:center;gap:4px;font:900 22px Nunito,sans-serif;color:var(--c);padding:12px 4px}
+.dc b svg{width:20px;height:20px}
+
+/* v2 additions: sections, course + level pickers, small screens */
+.sec{display:flex;align-items:center;gap:12px;margin:26px 14px 0;color:var(--mute);font-weight:900;font-size:14px}
+.sec::before,.sec::after{content:"";flex:1;height:2px;background:var(--line)}
+.copt{display:flex;align-items:center;gap:14px}
+.copt b{display:block;font-size:17px}.copt span span,.copt>span>span{display:block;color:var(--mute);font-weight:700;font-size:14px}
+.copt.on span span{color:inherit;opacity:.8}
+.flag{font-size:30px;line-height:1;flex:none}
+.copt .bars{display:flex;align-items:flex-end;gap:3px;height:24px;flex:none}
+.bars i{display:block;width:6px;border-radius:2px;background:var(--line)}
+.bars i:nth-child(1){height:30%}.bars i:nth-child(2){height:55%}.bars i:nth-child(3){height:78%}.bars i:nth-child(4){height:100%}
+.bars i.f{background:var(--pri)}
+.wel .q{font-weight:900;margin:10px 0 2px;text-align:center}
+.wel .q.big{font:900 26px/1.25 Nunito,"Noto Sans Georgian",sans-serif;text-align:left;margin:0 0 6px}
+.wel .sub2{color:var(--mute);font-size:15px;margin:0}
+.backb{margin:-6px 0 0 -10px}
+.cnt{font-size:15px;color:var(--mute);font-weight:800}
+.tipp{font-size:17px;background:var(--soft);border-radius:14px;padding:12px 14px}
+small.tr{display:block;color:var(--mute);font-size:14px;font-weight:700}
+.cards.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:400px){.cards.c4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.opt,.tile,.card b,.big b,.sent p,.uhead h2,.letter.word,.wr b,.wr .en,.copt b,.fbm p{overflow-wrap:anywhere}
+@media (max-width:360px){
+ .lbody{padding:6px 12px 18px}.lbody h2{font-size:20px;margin-bottom:14px}
+ .card{min-height:126px;padding:12px 6px}.card .emo{font-size:40px}.card b{font-size:16px}
+ .opt{font-size:16px;padding:10px 12px;min-height:52px}.tile{font-size:16px;padding:5px 10px}
+ .letter{font-size:84px}.sent p{font-size:18px}.big b{font-size:26px}
+ .stats{gap:12px}.chip{padding:6px 8px}.uhead h2{font-size:19px}
+ .fin .btn{min-width:0}
+}
+@media (max-height:640px){
+ .card{min-height:96px}.card .emo{font-size:34px}.letter{font-size:64px;margin-bottom:6px}.ans{min-height:64px;margin-bottom:12px}
+ .lbody h2{margin:2px 0 10px}.foot{padding-top:10px;padding-bottom:max(10px,env(safe-area-inset-bottom))}.btn{min-height:46px}
+ .wel,.fdone{justify-content:flex-start}
+}
+@media (min-width:700px){.ltop,.lbody{max-width:700px}}
+</style>
+</head>
+<body>
+<div id="app"><p style="text-align:center;padding:40vh 0;font-weight:900;color:#2b7de9">Ena</p></div>
+<div id="tip" class="tip" hidden></div>
+<div id="sheet" class="sheetwrap" hidden></div>
+<body>
+<div id="app"><p style="text-align:center;padding:40vh 0;font-weight:900;color:#2b7de9">Ena</p></div>
+<div id="tip" class="tip" hidden></div>
+<div id="sheet" class="sheetwrap" hidden></div>
+<script src="config.js"></script>
+<script src="course.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
