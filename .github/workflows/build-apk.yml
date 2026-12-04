@@ -1,0 +1,64 @@
+# Builds the Android app (Ena.apk) every time you upload changes.
+# Find it under the repository's "Releases" (right side of the main page) or the Actions tab.
+name: Build Android APK
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Copy the website into the app
+        run: |
+          mkdir -p www
+          cp index.html app.js course.js config.js manifest.webmanifest icon-*.png www/
+
+      - name: Create the Android project (Capacitor)
+        run: |
+          npm init -y > /dev/null
+          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
+          npx cap telemetry off || true
+          npx cap init "Ena" "app.ena.learn" --web-dir www
+          npx cap add android
+          # app icon + splash screen
+          find android/app/src/main/res -name 'splash.png' -delete
+          cp -r apk/res/* android/app/src/main/res/
+          npx cap sync android
+
+      - name: Build the APK
+        run: |
+          mkdir -p ~/.android
+          cp apk/debug.keystore ~/.android/debug.keystore
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+          cp app/build/outputs/apk/debug/app-debug.apk ../Ena.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Ena-android
+          path: Ena.apk
+
+      - name: Put the APK on the Releases page
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete android --yes --cleanup-tag || true
+          gh release create android Ena.apk --title "Ena for Android" --notes "Open this page on your Android phone, tap Ena.apk to download it, then open the file to install. Built from commit ${{ github.sha }}."
